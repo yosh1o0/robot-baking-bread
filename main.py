@@ -209,6 +209,12 @@ def draw():
              (440, 430, 10), (590, 440, 12), (360, 560, 12), (660, 580, 15)]
     for x, y, r in spots:
         c.ellipse(x, y, r, max(5, r * 2 // 3), FLOUR)
+    # warm steam curls rising off the fresh loaf
+    for cx, cy in ((400, 540), (700, 500)):
+        for s in range(26):
+            t = s / 26.0
+            c.circle(round(cx + 12 * math.sin(t * 6.0)),
+                     round(cy - t * 44), 5, (255, 252, 244))
     # sparkle stars of pride
     for cx, cy, r in ((210, 430, 26), (828, 470, 30), (880, 350, 20),
                       (150, 540, 18)):
